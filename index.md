@@ -25,13 +25,35 @@ The idea draws from the Principle of Least Privilege. If code only needs to pars
 
 ## Example output
 
-Here's what JCapsLock reports when analyzing a Java compression library:
+Running `capslock` in a Go project directory analyzes all dependencies and reports their capabilities:
 
 ```
-═══════════════════════════════════════════════════════
-         JCapsLock Capability Analysis Report
-═══════════════════════════════════════════════════════
+Analyzed packages:
+  github.com/go-git/go-git/v5 v5.16.4
+  github.com/spf13/cobra v1.10.2
+  golang.org/x/crypto v0.47.0
+  golang.org/x/net v0.49.0
+  modernc.org/sqlite v1.44.3
+  ... (40 more packages)
 
+ARBITRARY_EXECUTION: 2 references
+EXEC: 1 references
+FILES: 2 references
+NETWORK: 2 references
+OPERATING_SYSTEM: 1 references
+READ_SYSTEM_STATE: 2 references
+REFLECT: 2 references
+RUNTIME: 1 references
+SYSTEM_CALLS: 2 references
+UNANALYZED: 2 references
+UNSAFE_POINTER: 2 references
+```
+
+This project uses git operations, SQLite, and makes network calls, so these capabilities make sense. The EXEC capability comes from go-git needing to shell out to git in some cases.
+
+JCapsLock provides similar output for Java projects:
+
+```
 Package: org.apache.commons:commons-compress:1.24.0
 Capabilities:
   File System:
@@ -42,9 +64,7 @@ Capabilities:
       └─ ZstdUtils → Class.forName
 ```
 
-The capabilities match what you'd expect from a compression library: it reads files and uses reflection to check for optional codec support. Nothing suspicious.
-
-Compare that to what Go Capslock found in malicious code from a 2022 supply chain attack that targeted thousands of GitHub repos:
+Compare these to what Capslock found in malicious code from a 2022 supply chain attack:
 
 ```
 CAPABILITY_EXEC: 1 calls
