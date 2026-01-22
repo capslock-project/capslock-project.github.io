@@ -9,3 +9,10 @@ bundle install
 bundle exec jekyll serve
 ```
 
+Or with Docker:
+
+```bash
+docker build -t capslock-website .
+docker run -p 4000:4000 capslock-website
+```
+
