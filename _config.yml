@@ -1,0 +1,12 @@
+title: Capslock
+description: Capability analysis for your dependencies
+url: https://capslock-project.github.io
+baseurl: ""
+
+markdown: kramdown
+highlighter: rouge
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
