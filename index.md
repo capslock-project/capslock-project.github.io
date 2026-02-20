@@ -137,8 +137,8 @@ Add the plugin to your `pom.xml`:
 <build>
     <plugins>
         <plugin>
-            <groupId>com.github.serj</groupId>
-            <artifactId>capslock-maven-plugin</artifactId>
+            <groupId>com.github.serj.JCapsLock</groupId>
+            <artifactId>mvn-capslock</artifactId>
             <version><!-- see JitPack for latest --></version>
         </plugin>
     </plugins>
